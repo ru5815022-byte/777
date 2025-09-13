@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>我的个人网页</title>
+  <meta name="description" content="一个简洁、现代、响应式的个人网页模板" />
+  <style>
+    /* ========== 基本重置 ========== */
+    * {box-sizing: border-box; margin: 0; padding: 0;}
+    html,body {height:100%;}
+    body{
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Noto Sans SC","PingFang SC",sans-serif;
+      line-height:1.6;
+      color: #111;
+      background: linear-gradient(180deg,#fbfbff 0%, #f4f7ff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:40px;
+    }
+
+    /* ========== 容器 ========== */
+    .container{max-width:1100px;margin:0 auto;padding:24px;}
+
+    /* ========== 顶部导航 ========== */
+    header{
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.55);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    nav.container{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700;}
+    .brand .logo{
+      width:40px;height:40px;border-radius:8px;
+      display:inline-grid;place-items:center;background:linear-gradient(135deg,#6b8cff,#8bd3ff);
+      color:white;font-weight:700;font-size:18px;
+    }
+    .nav-links{display:flex;gap:16px;align-items:center;}
+    .nav-links a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:8px;}
+    .nav-links a:hover{background:rgba(0,0,0,0.04);}
+
+    /* 汉堡（小屏） */
+    .menu-btn{display:none;border:0;background:none;font-size:20px;padding:8px;border-radius:8px;}
+    .actions{display:flex;gap:10px;align-items:center;}
+
+    /* ========== Hero 区 ========== */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+      padding:44px 24px;
+    }
+    .hero-left h1{font-size: clamp(28px,4vw,44px);margin-bottom:12px;}
+    .hero-left p{color:#445;padding-bottom:18px;}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:0;
+      cursor:pointer;font-weight:600;
+    }
+    .btn-primary{background:linear-gradient(90deg,#4b7bff,#36e1ff);color:white;box-shadow:0 6px 18px rgba(55,100,255,0.14);}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.08);}
+
+    .hero-right{
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.75));
+      border-radius:14px;padding:18px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 30px rgba(16,24,40,0.06);
+    }
+    .profile{
+      display:flex;gap:14px;align-items:center;
+    }
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#ffd36b,#ff7bb4);display:grid;place-items:center;font-weight:800;color:white;font-size:26px;}
+    .meta small{color:#667;}
+
+    /* ========== About & Grid ========== */
+    section{padding:28px 24px;}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .card{background:white;border-radius:10px;padding:18px;border:1px solid rgba(10,10,10,0.03);box-shadow:0 4px 18px rgba(12,24,50,0.04);}
+    .card h3{margin-bottom:8px;}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px;display:block;}
+
+    /* ========== Contact 表单 ========== */
+    form{display:grid;gap:10px;max-width:700px;}
+    input,textarea,button{font:inherit;}
+    input,textarea{
+      padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.9);
+    }
+    textarea{min-height:120px;resize:vertical;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .note{color:#556;font-size:13px;}
+
+    /* ========== Footer ========== */
+    footer{padding:20px 24px;color:#556;font-size:14px;text-align:center;margin-top:24px;}
+
+    /* ========== 响应式 ========== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; text-align:center;}
+      .hero-right{order: -1;}
+      .grid{grid-template-columns:repeat(2,1fr);}
+      .gallery{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:640px){
+      .nav-links{display:none;}
+      .menu-btn{display:inline-block;}
+      .grid{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:1fr;}
+      .hero-right{padding:14px;}
+    }
+
+    /* ========== 暗色模式 ========== */
+    .dark body, .dark .container { }
+    .dark-mode{
+      --bg: #0b1220;
+      --card: #0f1724;
+      --muted: #9aa6c0;
+    }
+    .dark .brand, .dark .nav-links a { color: #dbe9ff; }
+    .dark body{background: linear-gradient(180deg,#061028, #06182e); color:#e6eefc;}
+    .dark header{background: rgba(6,10,20,0.6); border-bottom: 1px solid rgba(255,255,255,0.04);}
+    .dark .card, .dark .hero-right{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);}
+    .dark input, .dark textarea{background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color: #dbe9ff;}
+    .dark .note{color:#9aa6c0;}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="主导航">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LR</div>
+        <div>
+          <div style="font-size:15px">刘瑞泽</div>
+          <div style="font-size:12px;color:#667">个人主页模板</div>
+        </div>
+      </div>
+
+      <div class="nav-links" role="navigation" aria-label="页面链接">
+        <a href="#home">首页</a>
+        <a href="#about">关于</a>
+        <a href="#works">作品</a>
+        <a href="#contact">联系</a>
+      </div>
+
+      <div class="actions">
+        <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" title="切换暗色/浅色模式">🌙 模式</button>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">☰</button>
+      </div>
+    </nav>
+    <!-- 小屏折叠菜单 -->
+    <div id="menu" style="display:none;border-top:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6);">
+      <div class="container" style="padding:12px 24px;display:flex;flex-direction:column;gap:8px;">
+        <a href="#home">首页</a>
+        <a href="#about">关于</a>
+        <a href="#works">作品</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">你好，我是刘瑞泽 — 欢迎到我的网页</h1>
+        <p>这是一个简洁、现代、响应式的单页模板。你可以用它展示个人信息、作品或项目；也可以把它作为项目起点，继续扩展功能。</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">联系我</button>
+          <a class="btn btn-ghost" href="#works">查看作品</a>
+        </div>
+
+        <div style="margin-top:18px;color:#556" aria-hidden="true">技能：HTML · CSS · JavaScript · 响应式设计</div>
+      </div>
+
+      <aside class="hero-right" aria-label="简介卡片">
+        <div class="profile">
+          <div class="avatar">LR</div>
+          <div class="meta">
+            <div style="font-weight:700">刘瑞泽</div>
+            <small>前端开发 / 学生 / 设计爱好者</small>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <p class="note">备注：模板不依赖外部库，便于直接部署到 GitHub Pages 或任意静态主机。</p>
+          <ul style="margin-top:10px;color:#334;list-style:none;padding-left:0">
+            <li>• 响应式布局</li>
+            <li>• 暗色/浅色模式</li>
+            <li>• 简单的表单前端验证</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h2 id="about-title">关于我</h2>
+        <div class="note">想把模板改成你的风格？下方代码都注释清楚了。</div>
+      </div>
+
+      <div class="grid" style="margin-top:16px;">
+        <div class="card">
+          <h3>经历</h3>
+          <p>在校学习计算机/通信相关课程，参与多个前端和嵌入式项目，擅长快速搭建页面原型。</p>
+        </div>
+        <div class="card">
+          <h3>兴趣</h3>
+          <p>喜欢阅读、游戏和科幻；热衷于把复杂的交互做得简单好用。</p>
+        </div>
+        <div class="card">
+          <h3>目标</h3>
+          <p>成为一名能设计并实现完整用户体验的工程师。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" aria-labelledby="works-title">
+      <h2 id="works-title">作品展示</h2>
+      <p class="note" style="margin-top:8px">示例图片为占位图。你可替换成真实图片链接。</p>
+
+      <div class="gallery" style="margin-top:12px;">
+        <img src="https://picsum.photos/id/1015/800/600" alt="示例图1" loading="lazy" />
+        <img src="https://picsum.photos/id/1025/800/600" alt="示例图2" loading="lazy" />
+        <img src="https://picsum.photos/id/1035/800/600" alt="示例图3" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">联系我</h2>
+      <p class="note" style="margin-top:8px">发送消息（此示例为前端验证；要真正发送请接后端或使用 Formspree / Netlify Forms 等服务）。</p>
+
+      <form id="contactForm" onsubmit="return handleSubmit(event)" style="margin-top:12px;">
+        <div class="form-row">
+          <input type="text" id="name" name="name" placeholder="你的名字" required aria-label="名字" />
+          <input type="email" id="email" name="email" placeholder="邮箱" required aria-label="邮箱" />
+        </div>
+
+        <input type="text" id="subject" name="subject" placeholder="主题" required aria-label="主题" />
+        <textarea id="message" name="message" placeholder="内容" required aria-label="内容"></textarea>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+          <button type="submit" class="btn btn-primary">发送</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('contactForm').reset()">重置</button>
+          <div id="formMsg" style="margin-left:8px;color:#2a7;display:none;font-weight:600">已发送（演示）</div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      © <span id="year"></span> 刘瑞泽 · 模板由 ChatGPT 提供
+    </footer>
+  </main>
+
+  <script>
+    // ---------- 小屏菜单切换 ----------
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn?.addEventListener('click', () => {
+      const open = menu.style.display !== 'none';
+      menu.style.display = open ? 'none' : 'block';
+      menuBtn.setAttribute('aria-expanded', !open);
+    });
+
+    // ---------- 暗色模式切换（并存储偏好） ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const body = document.body;
+    function setDark(on){
+      if(on){
+        document.documentElement.classList.add('dark');
+        themeToggle.textContent = '☀️ 浅色';
+        themeToggle.setAttribute('aria-pressed','true');
+        localStorage.setItem('prefersDark','1');
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeToggle.textContent = '🌙 模式';
+        themeToggle.setAttribute('aria-pressed','false');
+        localStorage.removeItem('prefersDark');
+      }
+    }
+    // 初始读取
+    const saved = localStorage.getItem('prefersDark');
+    if(saved === '1') setDark(true);
+    // 按钮绑定
+    themeToggle?.addEventListener('click', () => setDark(!document.documentElement.classList.contains('dark')));
+
+    // ---------- 表单提交演示（前端验证） ----------
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // 基本校验
+      if(!name || !email || !subject || !message){
+        alert('请填写所有字段。');
+        return false;
+      }
+      // 简单邮箱格式校验
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        alert('请输入有效的邮箱地址。');
+        return false;
+      }
+
+      // 演示：展示成功信息（实际使用请调用后端 API）
+      const fm = document.getElementById('formMsg');
+      fm.style.display = 'inline-block';
+      fm.style.color = '#2a7';
+      fm.textContent = '消息已准备好发送（仅演示）';
+      // 可在此处 fetch POST 到后端
+      return false;
+    }
+
+    // ---------- 其他小功能 ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
